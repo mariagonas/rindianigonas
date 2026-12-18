@@ -1,0 +1,16 @@
+# Rahasia - jangan pernah di-commit!
+secrets/
+*.env
+.env
+
+# Data backup & database
+backup/
+*.sql.gz
+pgdata/
+
+# File sistem
+.DS_Store
+Thumbs.db
+
+# Log
+*.log
