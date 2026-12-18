@@ -1,23 +1,32 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: rindianigonas-sa
+  namespace: rindianigonas
+---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: reader
+  name: rindianigonas-role
   namespace: rindianigonas
 rules:
-    - apiGroups: [""]
-    resources: ["pods", "services"]
-    verbs: ["get", "list", "watch"]
+- apiGroups: [""]
+  resources: ["pods", "services", "configmaps"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: ["apps"]
+  resources: ["deployments"]
+  verbs: ["get", "list", "watch"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: reader-binding
+  name: rindianigonas-binding
   namespace: rindianigonas
 subjects:
-    - kind: User
-    name: maria-rindiani-gonas
-    apiGroup: rbac.authorization.k8s.io
+- kind: ServiceAccount
+  name: rindianigonas-sa
+  namespace: rindianigonas
 roleRef:
   kind: Role
-  name: reader
+  name: rindianigonas-role
   apiGroup: rbac.authorization.k8s.io
